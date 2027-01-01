@@ -62,12 +62,13 @@ def _plot_count_ratio(count_table: pd.DataFrame, path: Path, top_n: int = 25) ->
     subset = subset.sort_values("ratio_maol_fafb")
     fig, ax = plt.subplots(figsize=(7, max(6, 0.22 * len(subset))))
     ax.barh(subset["cell_type"], subset["ratio_maol_fafb"], color="#4a3aa7")
-    ax.axvline(1.0, color="#898781", linewidth=1.5, linestyle="--")
+    ax.axvline(1.0, color="#898781", linewidth=1.5, linestyle="--", label="ratio 1")
+    ax.axvline(0.5, color="#898781", linewidth=1.5, linestyle=":", label="ratio 0.5 (one vs two optic lobes)")
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
     ax.set_xscale("log")
     ax.set_xlabel("Neuron count ratio (MAOL / FAFB), log scale")
-    fig.suptitle("Axis 2 — Count ratio for shared cell types (top/bottom 25)")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -76,7 +77,9 @@ def _plot_count_scatter(count_table: pd.DataFrame, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(6, 6))
     ax.scatter(count_table["fafb"], count_table["maol"], s=12, alpha=0.5, color="#2a78d6")
     lim = [1, max(count_table["fafb"].max(), count_table["maol"].max()) * 1.5]
-    ax.plot(lim, lim, color="#898781", linewidth=1, linestyle="--")
+    ax.plot(lim, lim, color="#898781", linewidth=1, linestyle="--", label="y = x")
+    ax.plot(lim, [v * 0.5 for v in lim], color="#898781", linewidth=1, linestyle=":", label="y = 0.5x (one vs two optic lobes)")
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(lim)
@@ -85,9 +88,8 @@ def _plot_count_scatter(count_table: pd.DataFrame, path: Path) -> None:
     ax.set_ylabel("Neuron count in MAOL (log)")
     rho, _ = stats.spearmanr(count_table["fafb"], count_table["maol"])
     ax.text(0.05, 0.95, f"Spearman ρ = {rho:.2f}", transform=ax.transAxes, va="top")
-    fig.suptitle("Axis 2 — Neuron-count consistency for shared cell types")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -105,9 +107,8 @@ def _plot_type_coverage(coverage: dict, path: Path) -> None:
         left += value
     ax.set_xlabel("Number of unique cell types")
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.35), ncol=3, fontsize=8)
-    fig.suptitle(f"Axis 2 — Cell type coverage (Jaccard={coverage['jaccard']:.2f})")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -124,9 +125,8 @@ def _plot_synapse_scatter(synapse_table: pd.DataFrame, rho: float, path: Path) -
     ax.set_xlabel("Total synapse count in FAFB, per type (log)")
     ax.set_ylabel("Total synapse count in MAOL, per type (log)")
     ax.text(0.05, 0.95, f"Spearman ρ = {rho:.2f}", transform=ax.transAxes, va="top")
-    fig.suptitle("Axis 2 — Connection-strength consistency for shared cell types")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 

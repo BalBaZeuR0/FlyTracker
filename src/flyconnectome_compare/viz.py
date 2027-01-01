@@ -11,11 +11,11 @@ MUTED_COLOR = "#898781"
 def apply_style() -> None:
     plt.rcParams.update(
         {
-            "figure.facecolor": "#fcfcfb",
-            "axes.facecolor": "#fcfcfb",
+            "figure.facecolor": "white",
+            "axes.facecolor": "white",
             "axes.edgecolor": AXIS_COLOR,
             "axes.labelcolor": TEXT_COLOR,
-            "axes.grid": True,
+            "axes.grid": False,
             "grid.color": GRID_COLOR,
             "grid.linewidth": 0.6,
             "text.color": TEXT_COLOR,

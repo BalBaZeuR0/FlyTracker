@@ -36,9 +36,8 @@ def plot_modularity_headline(global_table: pd.DataFrame, path: Path) -> None:
     ax.set_xticklabels([DATASET_LABELS[d] for d in global_table["dataset"]])
     ax.set_ylabel("Modularity")
     ax.legend(frameon=False)
-    fig.suptitle("Axis 1 — Headline finding: observed modularity vs null model")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -55,9 +54,8 @@ def plot_sensitivity(sensitivity_table: pd.DataFrame, path: Path) -> None:
     ax.set_xlabel("syn_count threshold")
     ax.set_ylabel("Modularity ratio (observed/null)")
     ax.legend(frameon=False)
-    fig.suptitle("Axis 1 — Threshold sensitivity: ranking holds at every threshold")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -91,9 +89,8 @@ def _plot_degree_distributions(degree_frames: dict, path: Path) -> None:
         ax.set_xscale("log")
     axes[0].set_ylabel("Number of neurons (log)")
     axes[0].legend(frameon=False, fontsize=8)
-    fig.suptitle("Axis 1 — Degree distribution: BANC vs MCNS")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -114,9 +111,8 @@ def _plot_rich_club(rich_club_frames: dict, path: Path) -> None:
     ax.set_xlabel("Degree threshold (k)")
     ax.set_ylabel("Rich-club coefficient")
     ax.legend(frameon=False, fontsize=7)
-    fig.suptitle("Axis 1 — Rich-club: observed vs degree-preserving null model")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -136,12 +132,11 @@ def _plot_class_ratio(ratio_table: pd.DataFrame, global_ratio: float, path: Path
     ax.barh(ratio_table["source_class"], ratio_table["ratio_mcns_banc"], color="#4a3aa7")
     ax.axvline(global_ratio, color="#898781", linewidth=1.5, linestyle="--")
     ax.text(
-        global_ratio, -0.6, f" global ratio {global_ratio:.2f}x", color="#898781", fontsize=8, va="top",
+        global_ratio, -0.6, f" whole-network density ratio {global_ratio:.2f}", color="#898781", fontsize=8, va="top",
     )
-    ax.set_xlabel("Density ratio (MCNS / BANC)")
-    fig.suptitle("Axis 1 — Per-class density ratio, versus the global ratio")
+    ax.set_xlabel("Edge ratio (MCNS / BANC)")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
@@ -168,9 +163,8 @@ def _plot_class_breakdown(class_table: pd.DataFrame, path: Path) -> None:
     ax.set_yticklabels(pivot.index)
     ax.set_xlabel("Outgoing connections from source class")
     ax.legend(frameon=False)
-    fig.suptitle("Axis 1 — Outgoing connections by Super Class")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
